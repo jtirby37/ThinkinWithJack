@@ -48,7 +48,7 @@ form button,dialog a{background:#61efcf;text-align:center;box-shadow:3px 4px}sma
 const $=s=>document.querySelector(s),box=$('dialog'),panel=$('section')
 $('#close').onclick=()=>box.close()
 function show(html){panel.innerHTML=html;if(!box.open)box.showModal();box.scrollTop=0}
-const recipient=''
+const recipient='+19198188306'
 let quiet
 function intro(title){
  const row=document.createElement('div')
@@ -98,14 +98,14 @@ function join(){
 }
 function draft(body){
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
- ready('Draft ready! '+(recipient?'Tap Send in Messages.':'Select Jack and tap Send.')+' If Messages didn’t open, copy the text below.')
+ ready('Draft ready! '+(recipient?'Tap Send in Messages.':'Select Jack and tap Send.')+' If Messages didn’t open, text the draft below to 919-818-8306.')
  const copy=document.createElement('textarea')
  copy.readOnly=true;copy.rows=4;copy.value=body;copy.onclick=()=>copy.select()
  $('#done').append(copy)
  location.href='sms:'+recipient+(apple?'&':'?')+'body='+encodeURIComponent(body)
 }
 function suggest(){
- show('<form><textarea rows="4" maxlength="200" required aria-label="Your thought" placeholder="How many times can you say “on my way” before you actually have to leave?"></textarea><small>Choose Jack in Messages and tap Send. Your idea goes straight to him.</small><button>Open text message ↗</button></form>')
+ show('<form><textarea rows="4" maxlength="200" required aria-label="Your thought" placeholder="How many times can you say “on my way” before you actually have to leave?"></textarea><small>Review your text to Jack and tap Send.</small><button>Open text message ↗</button></form>')
  intro('What should Jack talk about?')
  $('form').onsubmit=e=>{
  e.preventDefault()
